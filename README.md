@@ -16,7 +16,7 @@
 
 [SHA-256-Prüfsummen](https://github.com/BytebeatFlux/MusicRipper/releases/latest/download/SHA256SUMS.txt) · [Alle Versionen und ältere Downloads](https://github.com/BytebeatFlux/MusicRipper/releases)
 
-> Die beiden Direktlinks sind auf die jeweils neueste stabile Veröffentlichung ausgelegt. Sie werden mit dem ersten veröffentlichten MusicRipper-Release aktiv. Bis dahin gibt es noch keinen öffentlichen, dauerhaft verfügbaren Installer- oder Portable-Download. Die bisherigen GitHub-Actions-Artefakte sind nur zeitlich begrenzt und kein Ersatz dafür.
+> Beide Downloads führen direkt zu den Dateien des neuesten stabilen Releases. Die portable Ausgabe enthält das Programm sowie die zugehörigen Lizenz- und Hinweisdokumente. KI-Modellgewichte sind nicht enthalten; diese werden bei Bedarf separat und nach Bestätigung im Programm geladen.
 
 ## Musikproduktion statt einzelner KI-Funktionen
 
