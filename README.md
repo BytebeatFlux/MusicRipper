@@ -3,7 +3,7 @@
 **Deine lokale KI-Audio-Workstation für Windows: Musik analysieren, in Einzelspuren zerlegen, Gesang transkribieren, MIDI und Noten erzeugen und Songs professionell vorbereiten.**
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20%7C%2064--Bit-0078D6?logo=windows&logoColor=white)](#systemanforderungen)
-[![Lokale Verarbeitung](https://img.shields.io/badge/Verarbeitung-lokal%20%26%20offline--fähig-0B8F69)](#lokale-verarbeitung-und-datenschutz)
+[![Lokale Verarbeitung](https://img.shields.io/badge/Verarbeitung-lokal%20%26%20offline--fähig-0B8F69)](#lokal-transparent-und-vom-benutzer-kontrolliert)
 [![Lizenz](https://img.shields.io/badge/Projektcode-Apache--2.0-green)](LICENSE)
 
 **Von Bytebeat Flux Software** · [Quellcode auf GitHub](https://github.com/BytebeatFlux/MusicRipper) · [Änderungsprotokoll](CHANGELOG.md) · [Englische Übersicht](README_EN.md)
