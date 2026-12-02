@@ -1,0 +1,91 @@
+name: Windows installer build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-installer:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Quellcode auschecken
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: uv und Python 3.12 einrichten
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Quellcode auf versehentliche Modellgewichte prüfen
+        run: uv run --no-sync python tools/model_asset_guard.py . --source
+
+      - name: MusicRipper für Windows bauen
+        shell: cmd
+        env:
+          CI: "true"
+        run: build_windows.bat
+
+      - name: Prüfen, ob die fertige Anwendung vorhanden ist
+        shell: pwsh
+        run: |
+          $exe = "dist/MusicRipper/MusicRipper.exe"
+          if (-not (Test-Path $exe)) {
+            throw "PyInstaller-Ausgabe fehlt: $exe"
+          }
+          Write-Host "Anwendung gefunden: $exe"
+
+      - name: Inno Setup installieren
+        shell: pwsh
+        run: |
+          choco install innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup konnte nicht installiert werden."
+          }
+
+      - name: Windows-Installer kompilieren
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            throw "ISCC.exe wurde nach der Inno-Setup-Installation nicht gefunden."
+          }
+          & $iscc /Qp installer.iss
+          if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup hat den Installer-Build mit Fehlercode $LASTEXITCODE abgebrochen."
+          }
+
+      - name: Installer auf enthaltene KI-Modellgewichte prüfen
+        run: uv run --no-sync python tools/model_asset_guard.py installer_output
+
+      - name: SHA-256-Prüfsumme erstellen
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "installer_output" -Filter "*.exe" | Select-Object -First 1
+          if (-not $installer) {
+            throw "Die Setup-EXE wurde nicht erzeugt."
+          }
+          $hash = (Get-FileHash -Algorithm SHA256 $installer.FullName).Hash
+          "$hash  $($installer.Name)" | Set-Content -Encoding ascii "installer_output/SHA256SUMS.txt"
+          Write-Host "SHA-256: $hash"
+
+      - name: Installer als prüfbares Build-Artefakt bereitstellen
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: MusicRipper-Windows-Installer
+          path: installer_output/*
+          if-no-files-found: error
+          retention-days: 14
