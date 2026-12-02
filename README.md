@@ -32,8 +32,10 @@ Die Aufnahmen zeigen die zentralen Bereiche der Anwendung: vom Song-Workflow üb
 </p>
 <p align="center">
   <a href="docs/screenshots/SC3.png"><img src="docs/screenshots/SC3.png" alt="MusicRipper – Partitur- und Notenexport" width="49%" /></a>
-  <a href="docs/screenshots/SC4.png"><img src="docs/screenshots/SC4.png" alt="MusicRipper – Auswahl zwischen automatischem, Referenz- und KI-Mastering" width="32%" /></a>
   <a href="docs/screenshots/SC5.png"><img src="docs/screenshots/SC5.png" alt="MusicRipper – Transkriptionsmodelle und Spracheinstellungen" width="49%" /></a>
+</p>
+<p align="center">
+  <a href="docs/screenshots/SC4.png"><img src="docs/screenshots/SC4.png" alt="MusicRipper – Auswahl zwischen automatischem, Referenz- und KI-Mastering" width="32%" /></a>
 </p>
 
 ## Was kann MusicRipper?
