@@ -1,124 +1,192 @@
-# MusicRipper 0.61
+# MusicRipper
 
-**Ein lokales Windows-Audio-Toolkit von Bytebeat Flux** für Stem-Trennung, Transkription, MIDI-/Partitur-Erstellung und Mastering.
+**Deine lokale KI-Audio-Workstation für Windows: Musik analysieren, in Einzelspuren zerlegen, Gesang transkribieren, MIDI und Noten erzeugen und Songs professionell vorbereiten.**
 
-[English overview](README_EN.md) · [Änderungsprotokoll](CHANGELOG.md) · [Build-Anleitung](README_BUILD_DE.md) · [Hinweise zu Drittanbieter-Komponenten](THIRD_PARTY_NOTICES.md) · [Validierungsbericht](docs/REPOSITORY_VALIDATION.md) · [Auf GitHub hochladen](GITHUB_UPLOAD_DE.md)
+[![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20%7C%2064--Bit-0078D6?logo=windows&logoColor=white)](#systemanforderungen)
+[![Lokale Verarbeitung](https://img.shields.io/badge/Verarbeitung-lokal%20%26%20offline--fähig-0B8F69)](#lokale-verarbeitung-und-datenschutz)
+[![Lizenz](https://img.shields.io/badge/Projektcode-Apache--2.0-green)](LICENSE)
 
-> **Projektstatus:** Version 0.61 ist derzeit als Quellprojekt vorhanden. Ein fertiger Windows-Installer ist noch nicht veröffentlicht. Der Installer soll Python und die erforderlichen Programmbibliotheken selbst mitbringen; KI-Modellgewichte bleiben ausdrücklich außen vor und werden später nur nach Auswahl und Zustimmung separat heruntergeladen. Die automatisierten Tests ersetzen keinen vollständigen Audio- und Windows-Installationstest.
+**Von Bytebeat Flux Software** · [Quellcode auf GitHub](https://github.com/BytebeatFlux/MusicRipper) · [Änderungsprotokoll](CHANGELOG.md) · [Englische Übersicht](README_EN.md)
 
-> **Windows-Download:** Der direkte Installer- und Portable-Download wird hier nach dem ersten erfolgreich getesteten GitHub Release ergänzt. Bis dahin gibt es noch keinen veröffentlichten Installer-Link.
+## ⬇ Windows-Download
+
+**[Windows-Installer und Portable-Version – zum Downloadbereich](https://github.com/BytebeatFlux/MusicRipper/releases)**
+
+> Der Downloadbereich ist bereits verlinkt. Ein fertig veröffentlichter und auf einem sauberen Windows-System geprüfter Installer steht dort derzeit noch nicht bereit. Sobald das erste Windows-Release veröffentlicht ist, findest du Setup und portable Ausgabe direkt an dieser Stelle.
+
+## Musikproduktion statt einzelner KI-Funktionen
+
+MusicRipper bündelt die wichtigsten Schritte der modernen KI-gestützten Audiobearbeitung in einer gemeinsamen Windows-Anwendung. Aus einer Musikdatei können auf Wunsch getrennte Instrumentenspuren, ein Gesangstext mit Zeitmarken, musikalische Analysen, Akkorde, MIDI-Daten, eine lesbare Partitur und ein bearbeiteter Master entstehen.
+
+Anstatt für jeden Arbeitsschritt ein anderes Programm oder einen Online-Dienst zu öffnen, stellst du dir in MusicRipper deinen eigenen Ablauf zusammen. Du entscheidest, welche Werkzeuge für einen Song gebraucht werden. Nicht benötigte Schritte bleiben ausgeschaltet. Einzelne Titel oder ganze Warteschlangen lassen sich anschließend nacheinander verarbeiten.
+
+**Die Idee dahinter:** MusicRipper ist weder nur ein Stem-Splitter noch ein reines Transkriptionsprogramm oder eine klassische DAW. Es ist eine lokale Audio-Werkstatt, die Analyse, Aufbereitung und Ausgabe in einem nachvollziehbaren Workflow verbindet.
 
 ## Screenshots
 
-Die folgenden Originalaufnahmen zeigen die Oberfläche von MusicRipper 0.61.
+Die Aufnahmen zeigen die zentralen Bereiche der Anwendung: vom Song-Workflow über Stem-Trennung und Partitur bis zu Mastering und Transkription.
 
 <p align="center">
-  <a href="docs/screenshots/SC1.png"><img src="docs/screenshots/SC1.png" alt="MusicRipper 0.61 – Audio-Workflow-Dashboard" width="49%" /></a>
-  <a href="docs/screenshots/SC2.png"><img src="docs/screenshots/SC2.png" alt="MusicRipper 0.61 – Einstellungen zur Stem-Trennung" width="49%" /></a>
+  <a href="docs/screenshots/SC1.png"><img src="docs/screenshots/SC1.png" alt="MusicRipper – Audio-Workflow mit Warteschlange und auswählbaren Verarbeitungsschritten" width="49%" /></a>
+  <a href="docs/screenshots/SC2.png"><img src="docs/screenshots/SC2.png" alt="MusicRipper – Einstellungen für Qualität, Modell und Stem-Ausgabe" width="49%" /></a>
 </p>
 <p align="center">
-  <a href="docs/screenshots/SC3.png"><img src="docs/screenshots/SC3.png" alt="MusicRipper 0.61 – Partitur und Notenschrift" width="49%" /></a>
-  <a href="docs/screenshots/SC4.png"><img src="docs/screenshots/SC4.png" alt="MusicRipper 0.61 – Mastering-Einstellungen" width="49%" /></a>
+  <a href="docs/screenshots/SC3.png"><img src="docs/screenshots/SC3.png" alt="MusicRipper – Partitur- und Notenexport" width="49%" /></a>
+  <a href="docs/screenshots/SC4.png"><img src="docs/screenshots/SC4.png" alt="MusicRipper – Auswahl zwischen automatischem, Referenz- und KI-Mastering" width="32%" /></a>
+  <a href="docs/screenshots/SC5.png"><img src="docs/screenshots/SC5.png" alt="MusicRipper – Transkriptionsmodelle und Spracheinstellungen" width="49%" /></a>
 </p>
 
-## Neu in 0.61
+## Was kann MusicRipper?
 
-Mastering komplett neu gestaltet: drei klare Wege statt Engine-Liste, Referenz-Mastering übernimmt Klang, Lautheit und Stereobreite, nicht unterstützte Modelle (ITO-Master/SIREN) werden entfernt und können samt Festplattenspeicher aufgeräumt werden; Standard ist das sofort einsatzbereite DSP-Mastering.
+### 1. Songs in einzelne Spuren zerlegen
 
-## Neu in 0.60
+Mit KI-gestützter Stem-Trennung lassen sich Gesang und Instrumente aus einem fertigen Mix extrahieren. Je nach Modell und gewünschtem Ergebnis stehen unter anderem diese Spuren und Kombinationen zur Verfügung:
 
-Fehlerbehebungen aus einer vollständigen Code-Prüfung (siehe `docs/PRUEFBERICHT_0.60_DE.md`) und neue Funktionen: Referenz-Mastering,
-Songblatt (HTML/Markdown), beat-genaue Akkorde, verbesserte Partitur (Stimmen, Haltebögen, korrekte Tonarten), DAW-taugliche MIDI-Dateien,
-LRC-Export, Stem-Ausgabeformat (WAV/FLAC/MP3), Ordnerimport und Sortierung der Warteschlange, Schnellauswahl, Wiederaufnahme nach Absturz,
-Diagnosepaket. Details: `CHANGELOG_0.6.0_DE.md`.
+- Gesang und Instrumental
+- Drums, Bass und übrige Instrumente
+- Separate Gitarren- und Klavierspuren mit dem erweiterten 6-Stem-Modell
+- Alle verfügbaren Spuren oder eine eigene Auswahl
 
-## Funktionen
+HT-Demucs FT ist auf eine ausgewogene 4-Stem-Trennung ausgelegt. HT-Demucs 6s kann zusätzlich Gitarre und Klavier getrennt ausgeben. Die Ergebnisse können in WAV, FLAC oder MP3 gespeichert werden.
 
-- **Stem-Trennung:** Schnellauswahl für Instrumental, Gesang, Gesang plus Instrumental, alle verfügbaren Stems oder eine eigene Auswahl. HT-Demucs 6s wird für getrennte Gitarren- und Klavierspuren benötigt.
-- **Transkription:** faster-whisper sowie optional Qwen3-ASR 0.6B oder 1.7B. Whisper verwendet Silero VAD als separates, SHA-256-geprüftes Modell, das erst nach ausdrücklicher Zustimmung in den persönlichen Modellordner geladen wird; Qwen3-ASR benötigt dieses VAD-Modell nicht. Die Sprachwahl kann auf Deutsch, Englisch oder automatische Erkennung gestellt werden.
-- **MIDI und Partitur:** Basic Pitch mit separat heruntergeladenem ONNX-Modell; MuScriptor als optionale, separat einzurichtende Komponente.
-- **Mastering:** SonicMaster, DAMP ML und klassisches DSP-Mastering, sofern die jeweilige Engine eingerichtet ist.
-- **Modellverwaltung:** Der Benutzer wählt beim ersten Start seinen Modellordner selbst. Der Pfad kann später geändert werden. Downloadstatus und Engine-Verfügbarkeit werden getrennt angezeigt.
-- **Lokale Verarbeitung:** Nach dem Download der benötigten Modelle erfolgt die Audioverarbeitung lokal. Die Modelle werden nicht im Git-Repository mitgeliefert.
-- **Batch-Verarbeitung:** Mehrere Songs können nacheinander verarbeitet und die Fortschritte im minimierbaren Statusfenster beobachtet werden.
+### 2. Gesang und Sprache transkribieren
 
-Mastering bietet drei Wege: **Automatisch** (DSP, sofort bereit), **Wie ein Referenzsong** (eingebaut, ohne Download: Klang, Lautheit und Stereobreite) und **KI-Mastering** (optional: SonicMaster, DAMP). ITO-Master und SIREN-MASTER wurden in 0.61 entfernt, weil sie nie ausführbar integriert waren.
+MusicRipper wandelt gesungene oder gesprochene Inhalte in Text um. Je nach Einrichtung stehen faster-whisper und optionale Qwen3-ASR-Modelle zur Verfügung.
 
-## Systemvoraussetzungen
+- Deutsche, englische oder automatisch erkannte Sprache
+- Transkription mit Zeitbezug
+- TXT-, SRT- und LRC-Ausgabe
+- Optional vorherige Gesangstrennung, wenn ein saubereres Vocal-Signal benötigt wird
 
-- Windows 10/11, 64-Bit
-- Python **3.12**
-- [uv](https://docs.astral.sh/uv/) als Paket- und Projektmanager
-- Für größere Modelle ausreichend freier RAM und Speicherplatz; 32 GB RAM sind für umfangreiche lokale KI-Workflows hilfreich
-- Internetverbindung für die erste Einrichtung und Modelldownloads
+So entstehen nicht nur Textdateien, sondern auch zeitlich zuordenbare Untertitel und Songtexte.
 
-Die erforderliche Modellablage wird beim ersten Programmstart in der Anwendung ausgewählt. **Es gibt keinen für alle Benutzer fest vorgegebenen Modellpfad.** Der gewählte Ordner kann später in den Einstellungen geändert werden. Ein Wechsel verschiebt vorhandene Modellgewichte nicht automatisch.
+### 3. Musik analysieren
 
-## Installation und Start aus dem Quellcode
+Die Analyse liefert musikalische Informationen, die bei Arrangement, Nachbearbeitung und Weiterproduktion helfen können:
 
-Repository klonen oder als ZIP herunterladen. Im entpackten Projektordner PowerShell öffnen:
+- Tempo und BPM
+- Beat- und Taktinformationen
+- Tonart und musikalische Eigenschaften
+- Akkord- und Harmonieinformationen
 
-```powershell
+Die Analyse kann als eigener Schritt im Ablauf verwendet werden und muss nicht mit allen anderen Funktionen kombiniert werden.
+
+### 4. MIDI und Noten erstellen
+
+Aus Audiomaterial können weiterverwendbare musikalische Daten entstehen. Basic Pitch unterstützt die Erkennung von Noten und die MIDI-Erstellung. Die optionale MuScriptor-Komponente kann mehrstimmige Partituren erzeugen.
+
+- MIDI-Dateien zur Weiterbearbeitung in einer DAW oder Notationssoftware
+- MusicXML und ABC-Notation
+- Lesbare Notenlisten und Songblätter
+- Mehrere Stimmen und Instrumente, soweit das verwendete Modell sie erkennt
+
+Die Qualität einer automatischen Transkription hängt stark vom Ausgangsmaterial ab. Besonders bei dicht gemischten Arrangements ist eine manuelle Kontrolle sinnvoll.
+
+### 5. Songs mastern
+
+MusicRipper bietet unterschiedliche Wege, das Klangbild eines Songs zu bearbeiten:
+
+- **Automatisches DSP-Mastering:** sofort verfügbarer Signalverarbeitungsweg für Lautheit, True-Peak-Schutz und behutsame Klangkorrektur.
+- **Referenz-Mastering:** Klangbalance, Lautheit und Stereobreite an einem Referenzsong ausrichten.
+- **KI-Mastering:** optionale Verfahren wie SonicMaster oder DAMP ML / Mastering5, sofern die jeweilige Komponente eingerichtet ist.
+
+Das Original bleibt unverändert. KI-Mastering kann den Klangcharakter stärker beeinflussen und benötigt mehr Rechenzeit; die klassische DSP-Variante ist der direkte Einstieg ohne zusätzlichen Modell-Download.
+
+### 6. Mehrere Songs als Workflow verarbeiten
+
+Der Dashboard-Ablauf verbindet die Werkzeuge zu einer wiederholbaren Bearbeitung:
+
+1. Musikdateien oder ganze Ordner hinzufügen.
+2. Pro Song auswählen, welche Verarbeitungsschritte ausgeführt werden sollen.
+3. Eine Schnell-Auswahl verwenden oder die Schritte einzeln zusammenstellen.
+4. Die Verarbeitung starten und Fortschritt, aktuellen Schritt und Protokoll verfolgen.
+5. Die Ergebnisse im Ausgabeordner weiterverwenden.
+
+Die Warteschlange ist für bis zu 50 Songs ausgelegt. Eine Verarbeitung kann pausiert, fortgesetzt oder bei Bedarf abgebrochen werden. Ein Songblatt mit Informationen und Ergebnissen kann als HTML oder Markdown erstellt werden.
+
+## Was unterscheidet MusicRipper von einzelnen Audio-Tools?
+
+Viele Anwendungen sind auf einen bestimmten Zweck spezialisiert: Ein Stem-Splitter trennt Spuren, ein Transkriptionsdienst erstellt Text, eine Notationssoftware arbeitet mit Noten und eine DAW übernimmt Arrangement und Mischung. Diese Werkzeuge können jeweils sehr leistungsfähig sein – sie decken aber nicht automatisch den gesamten Weg von einer fertigen Audiodatei bis zu den verschiedenen Analyse- und Produktionsdaten ab.
+
+MusicRipper setzt genau an dieser Verbindung an:
+
+- **Ein gemeinsamer Arbeitsablauf:** Trennung, Transkription, Analyse, MIDI, Partitur und Mastering sind in einer Oberfläche erreichbar.
+- **Du bestimmst den Umfang:** Nur die benötigten Schritte werden aktiviert. Ein Song kann beispielsweise nur transkribiert oder vollständig zerlegt und analysiert werden.
+- **Lokale Kontrolle:** Die Verarbeitung findet nach der Einrichtung auf dem eigenen Rechner statt. Musikdateien müssen dafür nicht zu einem Cloud-Dienst hochgeladen werden.
+- **Austauschbare Verfahren:** Für einzelne Aufgaben können unterschiedliche Engines und Modelle eingesetzt werden. Klassische Signalverarbeitung und KI-Verfahren ergänzen sich.
+- **Offene Weiterverarbeitung:** Die Ergebnisse werden in üblichen Formaten wie WAV, FLAC, MP3, MIDI, MusicXML, ABC, TXT, SRT, LRC, HTML und Markdown ausgegeben.
+
+MusicRipper will keine vollwertige DAW und keine spezialisierte Notationssoftware ersetzen. Es bereitet Material auf, macht musikalische Informationen zugänglich und stellt Ergebnisse bereit, die anschließend in spezialisierten Produktionswerkzeugen weiterbearbeitet werden können. Der Unterschied liegt in der Kombination und im durchgängigen lokalen Workflow – nicht in der Behauptung, dass kein anderes Programm einzelne dieser Funktionen besitzt.
+
+## Lokal, transparent und vom Benutzer kontrolliert
+
+Die Audioverarbeitung ist auf lokale Nutzung ausgelegt. Nach der Einrichtung der benötigten Komponenten können Songs ohne Cloud-Verarbeitung bearbeitet werden. Eine Internetverbindung wird insbesondere für die erstmalige Einrichtung und für ausdrücklich gestartete Modell-Downloads benötigt.
+
+- Beim ersten Start wählst du selbst, wo KI-Modelle gespeichert werden sollen.
+- Der Modellordner kann später in den Einstellungen geändert werden.
+- Modelle werden nicht ungefragt geladen; Downloads erfolgen nach Auswahl und Bestätigung.
+- Modellgewichte werden nicht mit dem Quellcode veröffentlicht.
+- Hardware- und Engine-Status helfen dabei, die tatsächlich verfügbare Recheneinheit einzuordnen.
+- Die Original-Audiodatei wird bei der Verarbeitung nicht überschrieben.
+
+**Wichtig:** Lokal und offline-fähig bedeutet, dass die eigentliche Verarbeitung lokal erfolgen kann. Für noch nicht installierte Modelle, optionale Komponenten und Updates kann eine Internetverbindung erforderlich sein.
+
+## Systemanforderungen
+
+- Windows 10 oder Windows 11, 64-Bit
+- Für den Start aus dem Quellcode: Python 3.12 und uv
+- Ausreichend Arbeitsspeicher und freier Speicherplatz für die ausgewählten Modelle
+- Internetverbindung für die erste Einrichtung und separat bestätigte Modelldownloads
+
+Die benötigten Modelle unterscheiden sich deutlich in Größe, Speicherbedarf und Lizenzbedingungen. Große Modelle benötigen mehr RAM und Rechenzeit. MusicRipper erkennt verfügbare Hardware und kann je nach Engine auf CPU-Verarbeitung zurückgreifen; die Geschwindigkeit hängt vom Modell und vom jeweiligen System ab.
+
+## Aus dem Quellcode starten
+
+Repository klonen oder als ZIP herunterladen. Im Projektordner PowerShell öffnen:
+
+~~~powershell
 uv sync --group dev
 uv run python main.py
-```
+~~~
 
-Für optionale Zusatzkomponenten:
+Optionale Zusatzkomponenten:
 
-```powershell
-# Qwen3-ASR (PyTorch/Transformers zusätzlich installieren)
+~~~powershell
+# Qwen3-ASR
 uv sync --extra qwen-asr
 
 # MuScriptor-Partiturkomponente
 uv sync --extra partitur-ai
-```
+~~~
 
-Die Zusatzpakete sind optional, weil sie weitere Laufzeit- und Modellabhängigkeiten mitbringen. Nach dem Einrichten kann der jeweilige Modell-Download aus der Programmoberfläche gestartet werden. Gated-Modelle verlangen gegebenenfalls, dass der Benutzer ihre Bedingungen auf der offiziellen Modellseite persönlich akzeptiert.
-
-## Tests
-
-```powershell
-uv run python -m compileall -q core ui main.py tests
-uv run python -m pytest -q -p no:cacheprovider
-```
-
-Die Tests verwenden überwiegend Mock-Daten und ersetzen keinen vollständigen Test mit realen KI-Gewichten. Auf Windows sollten insbesondere Stem-Trennung, Qwen-/Whisper-Transkription, Modell-Downloads und Mastering zusätzlich mit eigenen Audiodateien geprüft werden.
+Die Zusatzpakete bringen zusätzliche Laufzeit- und Modellabhängigkeiten mit. Gated-Modelle können außerdem eine persönliche Zustimmung zu den Nutzungsbedingungen auf der jeweiligen Modellseite verlangen.
 
 ## Windows-Build
 
-Für einen lokalen PyInstaller-Build:
+Ein lokaler Build kann mit dem bereitgestellten Skript gestartet werden:
 
-```powershell
+~~~powershell
 .\build_windows.bat
-```
+~~~
 
-Der Build ist ein separater Schritt und wurde mit dieser Quellcode-Repository-Ausgabe nicht als fertige EXE ausgeliefert. Siehe [README_BUILD_DE.md](README_BUILD_DE.md). Veröffentliche einen Build erst, nachdem er auf einem sauberen Windows-System geprüft wurde.
-
-## Repository-Struktur
-
-```text
-MusicRipper/
-├── .github/              # GitHub Actions und Issue-Vorlagen
-├── assets/branding/      # Logo- und Programmsymbole
-├── core/                 # Audio-, Modell-, Worker- und Pipeline-Logik
-├── docs/                 # technische Historie und Zusatzdokumentation
-├── hooks/                # PyInstaller-Hooks
-├── tests/                # automatisierte Tests und kleine Test-Fixtures
-├── tools/                # Wartungs- und Diagnosewerkzeuge
-├── ui/                   # CustomTkinter-Oberfläche
-├── main.py               # Programmeinstieg
-├── pyproject.toml        # Projekt- und Abhängigkeitsdefinition
-└── build_windows.bat     # Windows-Build-Skript
-```
+Die Veröffentlichung eines Installers erfolgt erst nach einem erfolgreichen Windows-Build und einer Prüfung auf einem sauberen Windows-System. Der Quellcode-Start ist derzeit der verfügbare Weg für Interessierte, die MusicRipper bereits ausprobieren möchten.
 
 ## Datenschutz und Modellgewichte
 
-Musikdateien und Verarbeitungsergebnisse gehören nicht in öffentliche Commits. KI-Modellgewichte, Hugging-Face-Tokens, lokale Einstellungen, `.venv`, Logs und Build-Ausgaben werden ebenfalls nicht in dieses Repository aufgenommen. Modelldownloads erfolgen nur nach Auswahl und Zustimmung des Benutzers. Zugangstoken dürfen niemals in Issues, Pull Requests oder Commits veröffentlicht werden.
+Musikdateien und Verarbeitungsergebnisse gehören nicht in öffentliche Commits. KI-Modellgewichte, Hugging-Face-Tokens, lokale Einstellungen, virtuelle Umgebungen, Logs und Build-Ausgaben werden ebenfalls nicht in dieses Repository aufgenommen. Zugangstoken dürfen niemals in Issues, Pull Requests oder Commits veröffentlicht werden.
+
+Die Programmoberfläche verwaltet Downloads und Modellpfade. Für die jeweiligen Modellgewichte, Engines und Drittanbieter-Pakete gelten jedoch deren eigene Lizenz- und Nutzungsbedingungen. Diese sind vor dem Download und der Nutzung zu prüfen.
 
 ## Lizenz
 
-Der von Bytebeat Flux selbst entwickelte MusicRipper-Projektcode und die ausdrücklich dazugehörigen eigenen Dateien stehen unter **Apache License 2.0**. Diese Projektlizenz gilt ausdrücklich **nicht** für KI-Modellgewichte, externe Modelle, Python-Pakete, native Bibliotheken oder sonstige Drittanbieter-Ressourcen. Diese behalten ihre eigenen Lizenz- und Zugangsvorgaben. Modellgewichte werden nicht mitgeliefert; Benutzer laden sie bei Bedarf selbst herunter und müssen sich vorher über die jeweils geltenden Bedingungen informieren. Siehe [LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) und [LICENSE_STATUS.md](LICENSE_STATUS.md).
+Der von Bytebeat Flux entwickelte MusicRipper-Projektcode und die ausdrücklich dazugehörigen eigenen Dateien stehen unter **Apache License 2.0**. Diese Lizenz gilt nicht automatisch für externe Modelle, KI-Modellgewichte, Python-Pakete, native Bibliotheken oder sonstige Drittanbieter-Ressourcen. Diese behalten ihre eigenen Lizenz- und Zugangsvorgaben.
+
+Weitere Informationen: [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Hinweise zu Drittanbieter-Komponenten](THIRD_PARTY_NOTICES.md) · [Lizenzstatus](LICENSE_STATUS.md)
 
 ## Mitwirken
 
-Fehlerberichte, Funktionswünsche und Pull Requests sind willkommen. Bitte vor dem Einreichen `CONTRIBUTING.md` und `SECURITY.md` lesen. Niemals private Audiodateien, Zugangstoken oder persönliche Modellordnerpfade in einem Issue hochladen.
+Fehlerberichte, Funktionswünsche und Pull Requests sind willkommen. Bitte vor dem Einreichen die Hinweise in CONTRIBUTING.md und SECURITY.md beachten. Niemals private Audiodateien, Zugangstoken oder persönliche Modellordnerpfade in einem Issue veröffentlichen.
+
+---
+
+**Bytebeat Flux Software** · MusicRipper · Lokale Audioverarbeitung und KI-gestützte Musikwerkzeuge für Windows.
