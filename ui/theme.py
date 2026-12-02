@@ -1,0 +1,28 @@
+"""Corporate-Identity-Konstanten (Bytebeat Flux). Die Farbwerte sind unverändert zur Version 0.55."""
+from __future__ import annotations
+
+BG = "#090E16"
+SIDEBAR = "#0D1622"
+PANEL = "#121D2B"
+PANEL_ALT = "#172638"
+BORDER = "#26384D"
+BLUE = "#1678D3"
+CYAN = "#22C9E8"
+TEXT = "#F1F5FA"
+MUTED = "#9AABBE"
+GREEN = "#45C58A"
+ORANGE = "#E8A34A"
+
+# Abgeleitete Zustandsfarben (aus der bestehenden Palette, keine neuen Markenfarben)
+BLUE_HOVER = "#238BEA"
+PANEL_HOVER = "#24415F"
+NAV_ACTIVE = "#1B3852"
+NAV_HOVER = "#20364D"
+SELECTED_CARD = "#14304A"
+DANGER = "#6A2B39"
+DANGER_HOVER = "#8A3447"
+DANGER_SOFT = "#3A2730"
+DANGER_SOFT_HOVER = "#57313C"
+TRACK = "#25364A"
+INSET = "#0B1420"
+RED = "#E5697A"

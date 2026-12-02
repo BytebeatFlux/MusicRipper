@@ -1,0 +1,35 @@
+name: Windows tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Reject model weights in the checked-out source
+        run: uv run --no-sync python tools/model_asset_guard.py . --source
+
+      - name: Install project and development dependencies
+        run: uv sync --group dev
+
+      - name: Compile Python sources
+        run: uv run python -m compileall -q core ui main.py tests
+
+      - name: Run test suite
+        run: uv run python -m pytest -q -p no:cacheprovider

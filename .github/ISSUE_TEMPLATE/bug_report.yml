@@ -1,0 +1,48 @@
+name: Fehlerbericht
+description: Melde einen reproduzierbaren Fehler in MusicRipper.
+title: "[Fehler] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Bitte keine privaten Songs, Hugging-Face-Tokens, Zugangsdaten oder vollständigen persönlichen Dateipfade veröffentlichen."
+  - type: input
+    id: version
+    attributes:
+      label: MusicRipper-Version
+      placeholder: "0.61"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows-Version
+      placeholder: "Windows 11 x64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Reproduzieren
+      description: Welche Aktionen führen zum Fehler?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Erwartetes Verhalten
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Tatsächliches Verhalten und Fehlermeldung
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Bereinigtes Protokoll
+      description: Entferne Benutzernamen, private Pfade und Tokens vor dem Einfügen.
+    validations:
+      required: false

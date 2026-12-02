@@ -1,0 +1,36 @@
+﻿MUSICRIPPER — DRITTANBIETER- UND MODELLHINWEISE
+Bytebeat Flux
+
+1. GELTUNGSBEREICH DER MUSICRIPPER-LIZENZ
+
+Apache License 2.0 gilt nur fuer den von Bytebeat Flux selbst entwickelten MusicRipper-Projektcode und die ausdruecklich dazugehoerigen eigenen Projektdateien. Sie gilt NICHT fuer KI-Modellgewichte, externe Modelle, Drittanbieter-Python-Pakete, native Bibliotheken oder externe Programme. Siehe NOTICE und THIRD_PARTY_NOTICES.md.
+
+2. KI-MODELLGEWICHTE
+
+KI-Modellgewichte sind nicht Bestandteil dieses Installers. MusicRipper laedt sie nur dann separat herunter, wenn der Benutzer ein Modell auswaehlt und den Download ausdruecklich bestaetigt. Vor dem Download muss der Benutzer die Lizenz, Zugangsvoraussetzungen und Nutzungsbeschraenkungen des jeweiligen Modellanbieters selbst pruefen und einhalten.
+
+3. BEKANNTE OPTIONALE MODELLE UND ENGINES
+
+- Basic Pitch ONNX (Spotify): separater Download; Upstream-Lizenz Apache-2.0.
+  https://github.com/spotify/basic-pitch
+- MuScriptor Modellgewichte: CC BY-NC 4.0; gated Hugging Face Zugang.
+  https://huggingface.co/MuScriptor/muscriptor-medium
+- SonicMaster: Upstream-Projekt/Modell unter Apache-2.0; getrennte Modell- und Runtime-Downloads.
+  https://github.com/AMAAI-Lab/SonicMaster
+  https://huggingface.co/amaai-lab/SonicMaster
+- FLAN-T5-Large: Apache-2.0.
+  https://huggingface.co/google/flan-t5-large
+- Stable Audio Open VAE: Stability AI Community License; gated Zugang.
+  https://huggingface.co/stabilityai/stable-audio-open-1.0
+- DAMP ML: AGPL-3.0; separates offizielles Windows-Paket.
+  https://github.com/bogware/damp
+- Demucs / Demucs ONNX: Modellgewichte stammen aus separaten Upstream-Quellen; siehe jeweilige Modell-Repositories.
+  https://github.com/StemSplit/demucs-onnx
+
+4. GEBUENDELTE SOFTWARE-BIBLIOTHEKEN
+
+Die Anwendung enthaelt Drittanbieter-Pakete und native Laufzeitkomponenten. Jede Komponente behaelt ihre eigene Lizenz. Vor einem Release muss das Build ein versionsgenaues Inventar der tatsaechlich mitgelieferten Pakete sowie die verfuegbaren Lizenztexte erzeugen und mit dem Installer ausliefern. Dieser Build-Schritt ist noch Teil der Release-Vorbereitung. Dieses Dokument ersetzt keine Lizenz des jeweiligen Upstream-Projekts.
+
+5. WICHTIG
+
+Die Installation von MusicRipper gewaehre keine Rechte an externen Modellen oder Komponenten. Modell- und Drittanbieterbedingungen koennen sich unabhaengig von MusicRipper aendern. Massgeblich sind die aktuellen Angaben der jeweiligen Rechteinhaber.

@@ -1,0 +1,20 @@
+MusicRipper — Bytebeat Flux
+Copyright 2026 Bytebeat Flux
+
+SCOPE OF THE PROJECT LICENSE
+
+The Apache License, Version 2.0 in the LICENSE file applies only to original MusicRipper source code, documentation, build scripts, configuration, and other project files that are authored and owned by Bytebeat Flux and are part of this repository.
+
+EXCLUDED MATERIAL
+
+The MusicRipper project license does not apply to third-party software, Python packages, native libraries, external tools, fonts, graphics, audio samples, or AI model files and model weights. Those materials remain subject to the licenses and terms published by their respective authors or providers. The fact that MusicRipper can download, locate, install, or execute a model does not grant rights to that model.
+
+AI MODEL WEIGHTS
+
+AI model weights are not included in the MusicRipper source repository, PyInstaller distribution, portable package, or Windows installer. A user may separately select and download a model in the application. Before doing so, the user is responsible for reviewing and complying with the model provider's current license, access conditions, and use restrictions. A model's own license is independent of the Apache-2.0 license for MusicRipper.
+
+THIRD-PARTY COMPONENTS
+
+Third-party software components that are included with a built application retain their own licenses and notices. See THIRD_PARTY_NOTICES.md and the generated third-party license inventory shipped with each installer/release.
+
+This NOTICE is informational; it does not modify the Apache License, Version 2.0 or any third-party license.

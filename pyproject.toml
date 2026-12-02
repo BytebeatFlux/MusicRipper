@@ -1,0 +1,53 @@
+
+[project]
+name = "musicripper"
+version = "0.61"
+description = "Local Windows desktop toolkit for music stem separation, transcription, MIDI/score workflows, and mastering"
+readme = "README.md"
+authors = [{ name = "Bytebeat Flux" }]
+keywords = ["audio", "music", "stem-separation", "transcription", "mastering", "MIDI", "Windows", "offline"]
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: Conversion",
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "basic-pitch==0.4.0",
+    "customtkinter>=6.0.0",
+    "demucs-onnx[mp3]>=0.3.4",
+    "demucs>=4.0.1",  # Independent CPU fallback for broken ONNX/DirectML environments
+    "faster-whisper>=1.2.1",
+    "av>=11,<19",  # faster-whisper 1.2.1 passes metadata_errors, removed by PyAV 19
+    "imageio-ffmpeg>=0.8.1",
+    "huggingface_hub>=0.26",  # Explicit dependency for selected local model downloads
+    "librosa>=1.0.1",
+    "mir-eval>=0.8.2",
+    "numpy>=2.5.5",
+    "onnxruntime-directml==1.24.4; sys_platform == 'win32'",
+    "onnxruntime>=1.24.4; sys_platform != 'win32'",
+    "pillow>=13.0.0",
+    "requests>=2.31.0",
+    "pretty-midi>=0.2.11.post0",
+    "resampy<0.4.3",
+    "scipy>=1.18.1",
+    "setuptools<82",
+    "soundfile>=0.14.0",
+    "tkinterdnd2>=0.4.2",  # Drag & Drop für die Warteschlange (war bisher nicht als Abhängigkeit deklariert)
+]
+
+[project.optional-dependencies]
+partitur-ai = ["muscriptor==0.4.0"]
+qwen-asr = ["qwen-asr>=0.0.6", "torch>=2.4", "transformers>=4.51", "accelerate>=1.2"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+    "pyinstaller>=6.10.0",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'win32'"]
+exclude-dependencies = ["tensorflow", "tensorflow-macos", "onnxruntime"]

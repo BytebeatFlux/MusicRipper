@@ -1,0 +1,23 @@
+name: Funktionswunsch
+description: Schlage eine Verbesserung für MusicRipper vor.
+title: "[Idee] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Gewünschte Lösung
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativen oder zusätzliche Hinweise
+    validations:
+      required: false

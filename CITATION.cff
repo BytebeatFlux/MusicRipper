@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite MusicRipper 0.61 by Bytebeat Flux if you use this project in research or technical documentation."
+title: "MusicRipper"
+version: "0.61"
+date-released: "2026-11-30"
+type: software
+authors:
+  - name: "Bytebeat Flux"

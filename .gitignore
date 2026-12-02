@@ -1,0 +1,101 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test, lint, coverage and type-check caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+.wheels/
+*.manifest
+
+# Local configuration, credentials and secrets
+.env
+.env.*
+!.env.example
+settings.local.json
+/settings.json
+secrets.json
+credentials.json
+*.token
+*.secret
+
+# User model libraries and downloaded weights
+/assets/models/
+/assets/model_cache/
+/assets/model-cache/
+models/
+Models/
+model_cache/
+model-cache/
+.cache/
+.cache-huggingface/
+**/huggingface/token
+**/huggingface/tokens
+**/hub/.locks/
+*.safetensors
+*.onnx
+*.onnx_data
+*.tflite
+*.h5
+*.pb
+*.mlmodel
+*.mlpackage/
+*.gguf
+*.engine
+*.plan
+pytorch_model*.bin
+*.bin
+*.ckpt
+*.pth
+*.pt
+*.th
+*.part
+*.download
+
+# User data, exports, logs and temporary files
+output/
+outputs/
+results/
+exports/
+logs/
+*.log
+*.tmp
+*.bak
+*_backup_*/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# GitHub/local tooling
+.cache-uv/
+
+# Additional local build outputs and backups
+installer_output/
+*.backup
+*.old
+*.orig
+
+# Portable archives and installers
+*.zip
+*.7z
+*.exe
+*.msi
+*.iss.tmp

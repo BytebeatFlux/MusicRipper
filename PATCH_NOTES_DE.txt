@@ -1,0 +1,29 @@
+MUSICRIPPER 0.61 — PATCH: ONNX-BUILD-FEHLER / SEPARATES SILERO-VAD
+
+Dieser Patch behebt den Build-Abbruch aus der PyInstaller-Modellgewichtsprüfung.
+Er enthält KEINE KI-Modellgewichte und ist KEIN vollständiges Projektarchiv.
+
+Änderungen:
+1. Das mit faster-whisper gelieferte Silero-VAD-Modell (silero_vad_v6.onnx) wird aus den PyInstaller-Daten entfernt.
+2. Silero VAD v6.2.3 wird als separat lizenzierter Modell-Download geführt (MIT), nur nach ausdrücklicher Nutzerzustimmung heruntergeladen und SHA-256-geprüft im persönlichen Modellordner gespeichert.
+3. Der faster-whisper-VAD-Loader wird vor der Transkription auf den externen Modellpfad umgeleitet.
+4. Silero VAD wird als eigener Eintrag im Modellkatalog und in der Missing-Model-Zustimmung angezeigt, wenn Whisper gewählt ist. Qwen benötigt Silero VAD nicht.
+5. Drei nicht verwendete ONNX-Runtime-Beispielgraphen unter onnxruntime/datasets werden aus den PyInstaller-Daten ausgeschlossen.
+6. Die strikte Modellgewichtsprüfung bleibt aktiv. Jede andere ONNX-Datei oder erkannte Modellgewicht-Datei im PyInstaller-TOC oder im dist-Ordner bricht den Build weiterhin ab.
+7. Tests und Drittanbieterhinweise wurden aktualisiert.
+
+Validierung dieses Patch-Arbeitsstands:
+- 206 Tests bestanden in der verfügbaren Linux-Prüfumgebung.
+- MusicRipper.spec Syntaxprüfung bestanden.
+- Noch kein echter Windows-PyInstaller-Build oder Inno-Setup-Installer in dieser Umgebung ausgeführt.
+
+Anwendung:
+1. MusicRipper 0.61 Projektordner sichern.
+2. ZIP in einen temporären Ordner entpacken.
+3. Den Inhalt des ZIP-Ordners über C:\KI\MusicRipper_0.61 kopieren und Dateien überschreiben.
+4. Die vorhandene uv.lock-Datei beibehalten; dieser Patch ändert sie nicht.
+5. Unter Windows zunächst Tests und anschließend build_windows.bat erneut ausführen.
+
+Wichtig:
+- tests/test_onnx_runtime.py wird nicht überschrieben; die bereits auf dem Windows-PC vorgenommene ONNX-Testkorrektur bleibt erhalten.
+- Keine vorhandenen KI-Modelle, Nutzereinstellungen oder persönlichen Modellordner werden verändert.
