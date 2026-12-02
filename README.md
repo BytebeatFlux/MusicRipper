@@ -8,11 +8,15 @@
 
 **Von Bytebeat Flux Software** · [Quellcode auf GitHub](https://github.com/BytebeatFlux/MusicRipper) · [Änderungsprotokoll](CHANGELOG.md) · [Englische Übersicht](README_EN.md)
 
-## ⬇ Windows-Download
+## ⬇ Windows-Downloads
 
-**[Windows-Installer und Portable-Version – zum Downloadbereich](https://github.com/BytebeatFlux/MusicRipper/releases)**
+**[Windows-Installer herunterladen (.exe)](https://github.com/BytebeatFlux/MusicRipper/releases/latest/download/MusicRipper-Setup.exe)**
 
-> Der Downloadbereich ist bereits verlinkt. Ein fertig veröffentlichter und auf einem sauberen Windows-System geprüfter Installer steht dort derzeit noch nicht bereit. Sobald das erste Windows-Release veröffentlicht ist, findest du Setup und portable Ausgabe direkt an dieser Stelle.
+**[Portable Version herunterladen (.zip)](https://github.com/BytebeatFlux/MusicRipper/releases/latest/download/MusicRipper-Portable.zip)**
+
+[SHA-256-Prüfsummen](https://github.com/BytebeatFlux/MusicRipper/releases/latest/download/SHA256SUMS.txt) · [Alle Versionen und ältere Downloads](https://github.com/BytebeatFlux/MusicRipper/releases)
+
+> Die beiden Direktlinks sind auf die jeweils neueste stabile Veröffentlichung ausgelegt. Sie werden mit dem ersten veröffentlichten MusicRipper-Release aktiv. Bis dahin gibt es noch keinen öffentlichen, dauerhaft verfügbaren Installer- oder Portable-Download. Die bisherigen GitHub-Actions-Artefakte sind nur zeitlich begrenzt und kein Ersatz dafür.
 
 ## Musikproduktion statt einzelner KI-Funktionen
 
