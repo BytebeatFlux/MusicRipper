@@ -1,19 +1,21 @@
-name: Windows installer build
+name: Windows installer and portable packages
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: windows-installer-${{ github.ref }}
+  group: windows-packages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-installer:
+  build-windows:
+    name: Windows x64 – build, test packages
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -29,13 +31,28 @@ jobs:
       - name: Quellcode auf versehentliche Modellgewichte prüfen
         run: uv run --no-sync python tools/model_asset_guard.py . --source
 
+      - name: Versions-Tag mit Installer-Version abgleichen
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $setup = Get-Content "installer.iss" -Raw
+          if ($setup -notmatch '(?m)^#define MyAppVersion "([^"]+)"\s*$') {
+            throw "Die App-Version konnte nicht aus installer.iss gelesen werden."
+          }
+          $appVersion = $Matches[1]
+          $expectedTag = "v$appVersion"
+          if ($env:GITHUB_REF_NAME -ne $expectedTag) {
+            throw "Git-Tag $env:GITHUB_REF_NAME passt nicht zur Installer-Version $appVersion (erwartet: $expectedTag)."
+          }
+          Write-Host "Release-Tag und App-Version stimmen überein: $expectedTag"
+
       - name: MusicRipper für Windows bauen
         shell: cmd
         env:
           CI: "true"
         run: build_windows.bat
 
-      - name: Prüfen, ob die fertige Anwendung vorhanden ist
+      - name: PyInstaller-Anwendung prüfen
         shell: pwsh
         run: |
           $exe = "dist/MusicRipper/MusicRipper.exe"
@@ -68,24 +85,69 @@ jobs:
             throw "Inno Setup hat den Installer-Build mit Fehlercode $LASTEXITCODE abgebrochen."
           }
 
-      - name: Installer auf enthaltene KI-Modellgewichte prüfen
-        run: uv run --no-sync python tools/model_asset_guard.py installer_output
+      - name: Installer und portable Version auf Modellgewichte prüfen
+        run: |
+          uv run --no-sync python tools/model_asset_guard.py dist/MusicRipper
+          uv run --no-sync python tools/model_asset_guard.py installer_output
 
-      - name: SHA-256-Prüfsumme erstellen
+      - name: Installer und portable ZIP vorbereiten
         shell: pwsh
         run: |
-          $installer = Get-ChildItem "installer_output" -Filter "*.exe" | Select-Object -First 1
-          if (-not $installer) {
-            throw "Die Setup-EXE wurde nicht erzeugt."
+          $ErrorActionPreference = "Stop"
+          $releaseDir = "release_output"
+          if (Test-Path $releaseDir) {
+            Remove-Item $releaseDir -Recurse -Force
           }
-          $hash = (Get-FileHash -Algorithm SHA256 $installer.FullName).Hash
-          "$hash  $($installer.Name)" | Set-Content -Encoding ascii "installer_output/SHA256SUMS.txt"
-          Write-Host "SHA-256: $hash"
+          New-Item -ItemType Directory -Path $releaseDir -Force | Out-Null
 
-      - name: Installer als prüfbares Build-Artefakt bereitstellen
+          $installer = Get-ChildItem "installer_output" -Filter "MusicRipper-Setup-*.exe" -File | Select-Object -First 1
+          if (-not $installer) {
+            throw "Die fertige Setup-EXE wurde nicht gefunden."
+          }
+          Copy-Item $installer.FullName (Join-Path $releaseDir "MusicRipper-Setup.exe")
+
+          $portableDir = Join-Path $releaseDir "portable_contents"
+          New-Item -ItemType Directory -Path $portableDir -Force | Out-Null
+          Copy-Item "dist/MusicRipper/*" $portableDir -Recurse -Force
+
+          foreach ($legalFile in @("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt")) {
+            if (-not (Test-Path $legalFile)) {
+              throw "Pflichtdatei für die portable Ausgabe fehlt: $legalFile"
+            }
+            Copy-Item $legalFile $portableDir
+          }
+
+          $portableZip = Join-Path $releaseDir "MusicRipper-Portable.zip"
+          Compress-Archive -Path (Join-Path $portableDir "*") -DestinationPath $portableZip -CompressionLevel Optimal
+          if (-not (Test-Path $portableZip)) {
+            throw "Die portable ZIP-Datei wurde nicht erstellt."
+          }
+          Remove-Item $portableDir -Recurse -Force
+
+          $sumLines = foreach ($file in Get-ChildItem $releaseDir -File | Where-Object { $_.Name -in @("MusicRipper-Setup.exe", "MusicRipper-Portable.zip") }) {
+            $hash = (Get-FileHash -Algorithm SHA256 $file.FullName).Hash
+            "$hash  $($file.Name)"
+          }
+          $sumLines | Set-Content -Encoding ascii (Join-Path $releaseDir "SHA256SUMS.txt")
+
+          Write-Host "Pakete erstellt:"
+          Get-ChildItem $releaseDir -File | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Pakete als zeitlich begrenztes Build-Artefakt bereitstellen
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: MusicRipper-Windows-Installer
-          path: installer_output/*
+          name: MusicRipper-Windows-Pakete
+          path: release_output/*
           if-no-files-found: error
           retention-days: 14
+
+      - name: GitHub Release mit Installer und Portable ZIP veröffentlichen
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release_output/MusicRipper-Setup.exe
+            release_output/MusicRipper-Portable.zip
+            release_output/SHA256SUMS.txt
